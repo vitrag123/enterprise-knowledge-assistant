@@ -1,0 +1,3 @@
+package com.example.knowledge.auth;
+import com.example.knowledge.security.JwtService;import org.junit.jupiter.api.Test;import org.springframework.security.crypto.password.PasswordEncoder;import static org.junit.jupiter.api.Assertions.*;import static org.mockito.Mockito.*;
+class AuthControllerTest {@Test void duplicateEmailIsRejected(){var repo=mock(AppUserRepository.class);when(repo.existsByEmail("a@b.com")).thenReturn(true);var c=new AuthController(repo,mock(PasswordEncoder.class),mock(JwtService.class));assertThrows(IllegalArgumentException.class,()->c.register(new AuthController.AuthRequest("a@b.com","Password123")));verify(repo,never()).save(any());}}

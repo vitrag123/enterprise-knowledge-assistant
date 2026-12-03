@@ -1,0 +1,3 @@
+package com.example.knowledge.chat;
+import jakarta.validation.Valid;import jakarta.validation.constraints.NotBlank;import jakarta.validation.constraints.Size;import org.springframework.security.core.Authentication;import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/chat") public class ChatController {private final ChatService service;public ChatController(ChatService s){service=s;}public record Request(@NotBlank @Size(max=2000)String question){}@PostMapping public ChatService.ChatResponse chat(@Valid @RequestBody Request r,Authentication a){return service.answer(r.question(),a.getName());}}

@@ -1,0 +1,22 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/knowledge_assistant
+    username: app
+    password: app_password
+  jpa:
+    hibernate.ddl-auto: update
+    open-in-view: false
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat.options.model: gpt-4o-mini
+      embedding.options.model: text-embedding-3-small
+    vectorstore.pgvector:
+      initialize-schema: true
+      dimensions: 1536
+      distance-type: COSINE_DISTANCE
+app.jwt:
+  secret: ${JWT_SECRET:local-dev-secret-change-to-at-least-32-characters}
+  expiration-ms: 86400000

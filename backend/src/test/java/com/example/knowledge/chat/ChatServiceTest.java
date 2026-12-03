@@ -1,0 +1,3 @@
+package com.example.knowledge.chat;
+import org.junit.jupiter.api.Test;import org.springframework.ai.chat.client.ChatClient;import org.springframework.ai.vectorstore.VectorStore;import static org.junit.jupiter.api.Assertions.*;import static org.mockito.Mockito.*;
+class ChatServiceTest {@Test void noMatchesReturnsSafeFallback(){var builder=mock(ChatClient.Builder.class);var store=mock(VectorStore.class);when(store.similaritySearch(any(org.springframework.ai.vectorstore.SearchRequest.class))).thenReturn(java.util.List.of());var result=new ChatService(builder,store).answer("policy","user@example.com");assertTrue(result.answer().contains("No relevant information"));assertTrue(result.sources().isEmpty());}}
